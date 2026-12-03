@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WORDROT: The Last Dictionary</title>
+<style>
+:root{
+  --black:#0A0A0C; --red:#D92323; --cobalt:#2440C8; --bone:#E8E0CC;
+  --panel:#121215; --panel2:#18181D; --line:#3A3A42;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--black);color:var(--bone);
+  font-family:Georgia,'Times New Roman',serif;min-height:100%}
+body{overflow-x:hidden}
+#backdrop{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;
+  padding:12px 14px 24px;display:flex;flex-direction:column;gap:10px}
+/* M3: screens that used to end in a black void spread their column over
+   the viewport instead — the last element lands near the bottom. */
+#app.spread{justify-content:space-evenly}
+h2{margin:4px 0;font-size:22px;letter-spacing:.12em;color:var(--bone);text-align:center}
+.screen-title{color:var(--red);text-shadow:0 0 18px rgba(217,35,35,.55)}
+.screen-title.win{color:var(--bone)}
+.screen-title.lose{color:var(--red)}
+p{line-height:1.45;margin:6px 0}
+button{font-family:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:11px 16px;margin:6px 0;background:var(--panel2);
+  color:var(--bone);border:2px solid var(--line);border-radius:4px;
+  font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.btn:hover{border-color:var(--red)}
+.btn.big{background:var(--red);border-color:var(--red);color:#fff;font-weight:bold;font-size:18px;
+  box-shadow:0 0 22px rgba(217,35,35,.35)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active{transform:translateY(1px)}
+.btn-col{display:flex;flex-direction:column;gap:4px}
+.small-btn{width:auto;align-self:flex-start;padding:8px 14px;font-size:13px}
+.title-hero-row{display:flex;gap:10px;align-items:stretch}
+.title-hero-row .hero{flex:1;min-width:0}
+.hero{width:100%;max-height:34vh;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+/* M-N2: the title hero is a live warp canvas now, not a frozen <img>. */
+.hero-warp{flex:1;min-width:0;width:100%;height:auto;max-height:34vh;
+  border:1px solid var(--line);border-radius:4px;display:block}
+/* The Hanged Man: plate sways like a pendulum (±1.5° around the beam
+   anchor at top centre); canvas fallback is painted per-frame. */
+.hanged{flex:0 0 34%;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  background:#111114;position:relative}
+.hanged.small{flex:0 0 128px;aspect-ratio:1/2}
+.hanged-plate{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+  transform-origin:50% 3%;animation:hanged-sway 4.5s ease-in-out infinite}
+/* Layered Hanged Man (FIX-ART §6): bg static, pentagram pulses, only the
+   cut figure layer swings around the beam anchor from the manifest. */
+.hanged-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:top center;display:block}
+.hanged-bg{animation:none}
+.hanged-pent{animation:pent-pulse 3.5s ease-in-out infinite}
+.hanged-canvas{width:100%;height:100%;display:block}
+@keyframes hanged-sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.hanged-caption{position:absolute;left:0;right:0;bottom:0;text-align:center;
+  font-size:10px;letter-spacing:.14em;color:var(--red);background:rgba(10,10,12,.8);padding:3px 2px}
+.game-title{text-align:center;margin-top:2px;background:rgba(10,10,12,.88);
+  border:1px solid var(--line);border-radius:6px;padding:10px 6px 12px}
+.wordrot{display:block;font-size:46px;letter-spacing:.18em;color:var(--red);
+  text-shadow:0 0 26px rgba(217,35,35,.6);line-height:1}
+.subtitle{display:block;font-size:15px;letter-spacing:.34em;margin-top:6px;color:var(--bone)}
+.tagline{text-align:center;font-style:italic;opacity:.9;margin:8px 4px;
+  background:rgba(10,10,12,.88);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+/* n6: the tagline sits on its own dark backing panel, so the pentagram
+   arc behind it can never strike through the letters. */
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.foot-note{font-size:12px;opacity:.6}
+/* TAG-NOTE: the timmyanjing maker's mark, in the locked style — small
+   letterspaced bone-on-black line, never a modern UI badge. */
+.tag-mark{text-align:center;font-size:11px;letter-spacing:.14em;opacity:.65;margin-top:2px}
+.mute-btn{width:auto;padding:7px 10px;font-size:12px;margin:0;background:var(--panel2);
+  color:var(--bone);border:1px solid var(--line);border-radius:4px;letter-spacing:.06em}
+.panel{background:rgba(18,18,21,.92);border:1px solid var(--line);border-radius:6px;padding:14px}
+/* M-N4: the rules panel is a two-column grid so How to Play fits 763 px. */
+.panel.howto{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:4px;padding:12px 14px}
+.panel.howto h2,.panel.howto .btn{grid-column:1/-1}
+.panel.howto .btn{margin:4px 0 0;padding:9px 16px}
+.howto-row{margin:4px 0}
+.howto-row strong{display:block;color:var(--red);letter-spacing:.1em;font-size:13px;margin-bottom:1px}
+.howto-row span{font-size:14px;line-height:1.35}
+/* M3 how-to lower panels */
+.howto-lower{display:flex;gap:10px;align-items:stretch}
+.howto-lower .hanged.small{flex:0 0 64px}
+.advice-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.advice-text strong{color:var(--red);letter-spacing:.1em;font-size:13px}
+.howto-demo{text-align:center}
+.demo-label{font-size:12px;letter-spacing:.1em;color:var(--red);margin-bottom:6px}
+.demo-tiles{display:flex;gap:3px;justify-content:center;align-items:center;flex-wrap:nowrap}
+.demo-tile{cursor:default;min-width:24px;padding:5px 2px;font-size:14px}
+.demo-tile.evo{background:var(--red);border-color:var(--red);color:#fff}
+.demo-plus{font-size:16px;font-weight:bold;color:var(--red)}
+.demo-note{font-size:13px;font-style:italic;margin-top:6px}
+/* M-N4 (FIX-GAME-4): How to Play is a fixed-content screen, so it gets
+   compact styling of its own — it must fit 763 px with no scroll (was
+   docH 871 at 763 px, +108). The class is toggled in ui.js show(). */
+#app.howto-screen{padding:8px 14px 12px;gap:6px}
+#app.howto-screen h2{font-size:20px;margin:2px 0}
+#app.howto-screen .panel.howto{padding:8px 12px}
+#app.howto-screen .howto-row{margin:2px 0}
+#app.howto-screen .howto-row strong{font-size:12px}
+#app.howto-screen .howto-row span{font-size:13px;line-height:1.3}
+#app.howto-screen .panel.howto .btn{padding:7px 16px}
+#app.howto-screen .howto-lower,#app.howto-screen .howto-demo{padding:10px 12px}
+#app.howto-screen .howto-lower .hanged.small{flex:0 0 48px}
+#app.howto-screen .advice-text{gap:4px;font-size:13px}
+#app.howto-screen .demo-label{margin-bottom:3px}
+#app.howto-screen .demo-tile{padding:3px 2px;font-size:13px}
+#app.howto-screen .demo-note{margin-top:3px;font-size:12px}
+/* M3 encounter lower panel */
+.enc-lower{display:flex;gap:10px;align-items:stretch;border:1px solid var(--line);
+  border-radius:6px;padding:10px;background:rgba(18,18,21,.85)}
+.enc-lower .hanged.small{flex:0 0 84px}
+.enc-lower-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center;font-size:14px;font-style:italic}
+/* M3 game-over run history + words of this run */
+.run-history strong,.run-words strong{display:block;color:var(--red);letter-spacing:.1em;font-size:13px;margin-bottom:6px}
+.run-words .played-list{min-height:0}
+/* M3 codex-empty progress panel */
+.codex-progress{display:flex;gap:10px;align-items:stretch;margin-top:14px}
+.codex-progress .hanged.small{flex:0 0 84px}
+.progress-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.progress-text strong{color:var(--red);letter-spacing:.1em;font-size:13px}
+/* Arena */
+.arena-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.round-label{font-size:17px;letter-spacing:.1em;color:var(--red);font-weight:bold}
+.coins{font-size:16px;font-weight:bold;color:var(--bone)}
+.big-coins{font-size:20px;text-align:center}
+.boss-banner{background:rgba(217,35,35,.14);border:1px solid var(--red);border-radius:6px;
+  padding:8px 10px;display:flex;gap:10px;align-items:center}
+.boss-banner .portrait{max-width:56px;flex:0 0 56px}
+.boss-banner .boss-text{flex:1;text-align:left;min-width:0}
+/* Boss rounds: compact banner thumb + lower panel so the whole round
+   (banner, tiles, lower panel) fits in a 763 px viewport (M8). */
+.boss-round .boss-banner .portrait{max-width:40px;flex:0 0 40px}
+.boss-round .boss-banner{padding:6px 8px}
+.boss-round .arena-lower{min-height:120px;padding:8px}
+#app.boss-round{gap:6px}
+.boss-round .hanged.small{flex:0 0 68px}
+.boss-round .ticker{max-height:52px}
+.boss-banner.firing{animation:banner-flash .4s 4}
+@keyframes banner-flash{50%{background:rgba(217,35,35,.38)}}
+.boss-banner{font-size:13px}
+.boss-banner strong{display:block;color:var(--red);letter-spacing:.08em;font-size:15px}
+.boss-banner span{font-size:13px;font-style:italic}
+/* Arena hierarchy (HUMAN-FEEDBACK #1): timer largest, then score vs
+   target, then the current word, then the tiles. */
+.timer-wrap{position:relative;height:30px;background:var(--panel);border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.timer-bar{height:100%;width:100%;background:var(--cobalt);transition:width .2s linear}
+.timer-bar.low{background:var(--red)}
+.timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:bold;letter-spacing:.12em}
+.score-row{display:flex;align-items:baseline;gap:8px;font-size:20px;flex-wrap:wrap}
+.score-num{font-size:28px;font-weight:bold;color:var(--bone)}
+/* m-N3: the target number is as big and bold as the score number. */
+.target{font-size:18px;font-weight:bold;color:var(--bone)}
+.target-num{font-size:28px;font-weight:bold;color:var(--bone)}
+.combo{margin-left:auto;color:var(--red);font-weight:bold;font-size:16px}
+.combo-wrap{height:6px;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.combo-bar{height:100%;width:0%;background:var(--red)}
+.word-row{display:flex;gap:8px;align-items:stretch}
+.current-word{flex:1;min-height:54px;display:flex;align-items:center;justify-content:center;
+  font-size:30px;letter-spacing:.22em;font-weight:bold;background:var(--panel);
+  border:2px solid var(--line);border-radius:4px;position:relative}
+.current-word.flash-valid{background:var(--bone);color:var(--black)}
+.submit-btn{width:auto;margin:0;padding:10px 16px;background:var(--red);border-color:var(--red);
+  color:#fff;font-weight:bold}
+.word-row .btn{width:auto;margin:0;padding:10px 14px}
+.tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.tile{aspect-ratio:1;background:var(--bone);color:var(--black);border:2px solid #C9BFA6;
+  border-radius:5px;font-size:22px;font-weight:bold;box-shadow:0 3px 0 #8F8672}
+.tile:hover{border-color:var(--red)}
+.tile.selected{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(2px);box-shadow:none}
+.tile:active{transform:translateY(2px)}
+.tiles.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.hint{font-size:12px;opacity:.65;text-align:center}
+.whisper{font-size:13px;font-style:italic;text-align:center;color:#FFD76A;min-height:0;
+  border:1px dashed rgba(201,162,39,.5);border-radius:4px;padding:0;background:rgba(18,18,21,.85)}
+.whisper.show{min-height:18px;padding:6px 8px}
+.joker-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.joker-label{font-size:13px;letter-spacing:.08em;color:var(--red)}
+.joker-chip{background:var(--panel2);border:1px solid var(--cobalt);border-radius:12px;
+  padding:4px 10px;font-size:13px}
+.played-label{font-size:13px;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.played-list{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.played-word{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:3px 8px;font-size:14px}
+.played-empty{font-size:13px;font-style:italic;opacity:.6}
+.float-score{position:absolute;right:8px;top:-22px;color:var(--red);font-size:18px;font-weight:bold;
+  animation:floatup 1.4s forwards;pointer-events:none;white-space:nowrap}
+@keyframes floatup{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--panel2);border:1px solid var(--line);color:var(--bone);
+  padding:10px 16px;border-radius:4px;font-size:15px;opacity:0;transition:all .25s;
+  z-index:50;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{border-color:var(--red);color:#FFB3B3}
+.toast.warn{border-color:#C9A227;color:#F0D060}
+/* Portraits */
+.portrait{position:relative;width:100%;max-width:256px;margin:0 auto;aspect-ratio:4/5;
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#111114}
+.portrait.small{max-width:150px}
+.portrait img,.portrait canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait canvas.p-overlay{pointer-events:none}
+.portrait canvas.p-silhouette{position:absolute}
+.portrait canvas.p-warp{position:absolute;inset:0;width:100%;height:100%}
+.portrait img.p-pent{animation:pent-pulse 3.5s ease-in-out infinite}
+@keyframes pent-pulse{0%,100%{opacity:.7}50%{opacity:1}}
+.portrait img.p-eye-layer{transition:none}
+.portrait img.p-action{opacity:0;transition:opacity .45s}
+.portrait img.p-action.show{opacity:1}
+/* Arena lower panel (M3): Hanged Man + discovered-words ticker. */
+.arena-lower{display:flex;gap:10px;align-items:stretch;border:1px solid var(--line);
+  border-radius:6px;padding:10px;background:rgba(18,18,21,.85);min-height:150px}
+.ticker-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ticker-label{font-size:12px;letter-spacing:.1em;color:var(--red)}
+.ticker{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-content:flex-start;max-height:58px;overflow:hidden}
+.ticker-word{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:3px 8px;font-size:14px}
+.ticker-empty{font-size:13px;font-style:italic;opacity:.6}
+.ticker-count{font-size:12px;opacity:.65;margin-top:auto}
+/* Shop */
+#app.shop-screen{gap:6px;padding-bottom:12px}
+.shop-row{display:flex;justify-content:center}
+.merchant{max-width:420px;display:flex;gap:12px;align-items:center;text-align:left}
+.shop-screen .merchant .portrait{max-width:56px;flex:0 0 56px}
+.merchant-text{flex:1;min-width:0}
+.merchant-name{font-size:17px;font-weight:bold;letter-spacing:.08em}
+.merchant-flavor{font-style:italic;font-size:14px;opacity:.9;margin:4px 0 0}
+.cameo{font-size:13px;font-style:italic;text-align:center;color:var(--cobalt);border:1px dashed var(--cobalt);
+  border-radius:4px;padding:8px}
+.shop-note{text-align:center;font-size:14px;opacity:.85}
+.shop-note .coins-inline{font-weight:bold}
+/* M-N4: joker cards are horizontal strips — name/tier/effect left, BUY
+   right — so three cards cost ~250 px instead of ~400. */
+.joker-cards{display:flex;flex-direction:column;gap:6px}
+.joker-card{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer;transition:border-color .15s;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.joker-card:hover{border-color:var(--red)}
+.joker-card.tier-rare{border-color:var(--red)}
+.joker-card.tier-uncommon{border-color:var(--cobalt)}
+.joker-card .joker-name{grid-column:1;grid-row:1;font-size:16px;font-weight:bold;letter-spacing:.06em}
+.joker-card .joker-tier{grid-column:1;grid-row:2;font-size:12px;color:var(--red);margin:0}
+.joker-card .joker-effect{grid-column:1;grid-row:3;font-size:13px;margin:0}
+.joker-card .joker-warning{grid-column:1;grid-row:4;font-size:12px;font-weight:bold;color:#FF9A9A;margin:0}
+.joker-card .buy-btn{grid-column:2;grid-row:1/span 4;align-self:center}
+.buy-btn{width:auto;padding:8px 18px;margin:0}
+/* M-N4: the action bar is in-flow, not sticky — nothing can hide
+   behind it, and the shop has no scroll region to escape from. */
+.shop-actions{display:flex;gap:8px;align-items:stretch}
+.shop-actions .reroll-btn{flex:1;margin:0;padding:10px 8px;font-size:14px;white-space:nowrap}
+/* n5: REROLL stays on one line like SKIP — no ragged two-line wrap. */
+.shop-actions .skip-btn{flex:2;margin:0}
+.owned-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.owned-joker{background:var(--panel2);border:1px solid var(--cobalt);border-radius:12px;
+  padding:4px 6px 4px 10px;font-size:13px}
+.sell-btn{width:auto;padding:3px 8px;font-size:11px;margin:0 0 0 4px;background:var(--panel);
+  color:var(--bone);border:1px solid var(--line);border-radius:10px;letter-spacing:.04em}
+/* Encounter */
+/* M-N7 (judge 4): the wrapper needs an explicit width — on #app's column
+   flex, margin:0 auto defeats stretch, and the absolutely-positioned
+   canvases inside give no intrinsic size, so the box collapsed to 2 px
+   and the stranger had no face. */
+.enc-portrait{width:170px;max-width:170px;margin:0 auto}
+.enc-portrait .portrait{max-width:170px}
+.enc-name{text-align:center;font-size:19px;font-weight:bold;letter-spacing:.08em}
+.enc-line{text-align:center;font-style:italic}
+.choice-btn{text-transform:none;letter-spacing:0;font-size:15px;text-align:left}
+/* Codex */
+.tabs{display:flex;gap:8px}
+.tab{flex:1;padding:10px;background:var(--panel);color:var(--bone);border:1px solid var(--line);
+  border-radius:4px;font-size:14px;letter-spacing:.06em}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.filters{display:flex;gap:8px}
+.filter{flex:1;padding:9px;background:var(--panel2);color:var(--bone);border:1px solid var(--line);border-radius:4px}
+.codex-words{display:flex;flex-direction:column;gap:6px}
+.codex-word{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:8px 10px;
+  display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.codex-word strong{font-size:16px;letter-spacing:.06em}
+.rarity{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line)}
+.rarity-common{color:var(--bone)}
+.rarity-uncommon{color:#9FB4FF;border-color:var(--cobalt)}
+.rarity-rare{color:#FF9A9A;border-color:var(--red)}
+.rarity-mythic{color:#FFD76A;border-color:#C9A227}
+.cat{font-size:12px;opacity:.75}
+.def{font-size:13px;font-style:italic;flex-basis:100%}
+.found{font-size:12px;opacity:.6;margin-left:auto}
+.codex-empty{font-style:italic;opacity:.7;text-align:center;padding:20px}
+.gallery-strip{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.strip-label{font-size:12px;letter-spacing:.1em;color:var(--red);text-align:center;margin-bottom:8px}
+.strip-row{display:flex;gap:8px;justify-content:center}
+.strip-cell{width:64px;text-align:center}
+.strip-cell .portrait{max-width:64px;aspect-ratio:4/5}
+.strip-name{font-size:11px;margin-top:4px}
+.strip-locked{font-size:24px;padding:12px 0}
+.strip-note{font-size:12px;font-style:italic;opacity:.9;text-align:center;margin-top:8px;
+  background:rgba(10,10,12,.88);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+/* n7: the empty-state note has its own backing panel — no text sits
+   bare on the pentagram star lines. */
+/* M1 consumables + M9 swap/banish panels */
+.consumables{margin-top:4px;border-top:1px dashed var(--line);padding-top:8px}
+.cons-label{font-size:12px;letter-spacing:.1em;color:var(--red);text-align:center;margin-bottom:6px}
+/* M-N4: supplies are compact horizontal rows (name | effect | BUY),
+   not tall 4-across cards — the old row cost 170 px and the 6th-slot
+   card another ~100. The 6th slot is a fifth row in the same list. */
+.cons-row{display:flex;flex-direction:column;gap:6px}
+.cons-card{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  padding:6px 8px;display:flex;flex-direction:row;align-items:center;gap:8px;text-align:left}
+.cons-name{font-size:12px;font-weight:bold;letter-spacing:.05em;flex:0 0 118px}
+.cons-effect{font-size:12px;font-style:italic;flex:1}
+.cons-btn{width:auto;flex:0 0 auto;margin:0;padding:6px 10px;font-size:12px;white-space:nowrap}
+.cons-note{font-size:12px;font-style:italic;opacity:.7;text-align:center;margin-top:6px}
+.slot-card{margin-top:6px;background:var(--panel2);border:1px solid var(--red);border-radius:6px;
+  padding:6px 8px;display:flex;flex-direction:row;align-items:center;gap:8px;text-align:left}
+.slot-card .cons-name{flex:0 0 118px}
+.slot-card .cons-effect{flex:1;font-size:12px;font-style:italic}
+.slot-card .cons-btn{width:auto;align-self:center;padding:6px 10px}
+.swap-panel{margin-top:8px;text-align:center}
+.swap-panel strong{color:var(--red);font-size:14px;letter-spacing:.06em}
+.swap-note{font-size:13px;font-style:italic;opacity:.8;margin:4px 0 8px}
+.swap-row{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:6px 0;border-bottom:1px solid var(--panel2);text-align:left;font-size:13px}
+.swap-btn{width:auto;margin:0;padding:6px 12px;font-size:12px}
+.banish-panel{margin-top:8px;text-align:center}
+.banish-panel strong{color:var(--red);font-size:14px;letter-spacing:.06em}
+.banish-letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.banish-letter{width:auto;min-width:40px;margin:0;padding:8px 10px;font-size:16px;font-weight:bold}
+.revealed{margin-top:12px;padding:10px;border:1px dashed var(--cobalt);border-radius:4px;font-size:14px}
+.revealed strong{display:block;color:#9FB4FF;margin-bottom:4px}
+.near-recipes{border-color:var(--red)}
+.near-recipes strong{color:var(--red)}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery-card{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
+.gallery-card.locked{opacity:.55}
+.gallery-name{font-size:14px;font-weight:bold;margin-top:6px}
+.gallery-symbol{font-size:12px;color:var(--red)}
+.gallery-lore{font-size:12px;font-style:italic;margin-top:4px}
+.gallery-locked{font-size:48px;color:var(--line);padding:30px 0}
+/* Game over */
+.go-reason{text-align:center;font-style:italic}
+.go-lower{display:flex;gap:10px;align-items:stretch}
+.go-lower .hanged.small{flex:0 0 96px}
+.go-lower .stats{flex:1;min-width:0}
+.stats .stat-row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--panel2)}
+/* M-N4: tighter game-over rows so the ending fits 763 px. */
+.run-history .stat-row{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--panel2)}
+.panel.run-history,.panel.run-words{padding:10px 14px}
+.king-panel{text-align:center}
+.curtain-watch{text-align:center}
+.curtain-note{font-size:13px;font-style:italic;opacity:.8}
+/* Evolution overlay */
+.evolution-overlay{position:fixed;inset:0;z-index:100;background:rgba(10,10,12,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.evo-label{color:var(--red);letter-spacing:.3em;font-size:15px}
+.evo-words{font-size:18px;letter-spacing:.1em}
+.evo-result{font-size:44px;font-weight:bold;color:#FFD76A;text-shadow:0 0 30px rgba(255,215,106,.5);letter-spacing:.08em}
+.evo-def{font-style:italic;max-width:340px}
+.evo-bonus{color:var(--red);font-weight:bold;letter-spacing:.06em}
+.evolution-overlay .btn{max-width:300px}
+@media (max-width:380px){
+  .wordrot{font-size:42px}
+  .tile{font-size:18px}
+  .current-word{font-size:20px}
+  .gallery-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="backdrop"></canvas>
+<div id="app"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
