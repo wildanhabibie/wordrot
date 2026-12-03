@@ -1,0 +1,1497 @@
+{
+ "assets": [
+  {
+   "bytes": 124538,
+   "eyes": {
+    "left": {
+     "x": 40,
+     "y": 31
+    },
+    "right": {
+     "x": 60,
+     "y": 31
+    }
+   },
+   "eyes_note": "eyes closed in the plate; overlay eyes sit on the closed lids — CORRECTED 3 Dec to y=31: visual grounding on full plate gave 32.7, on the face crop 30.2 (crop-derived); 31 splits the two measurements (was 27)",
+   "file": "boss-mute.webp",
+   "height": 640,
+   "lore_en": "An old monk whose mouth is bound in cloth; his whispers are heard inside your head, never aloud. He gathers the seven sentences he once spoke.",
+   "name_en": "The Silenced One",
+   "role": "boss",
+   "roster": "06 Sang Pembisu",
+   "symbol": "bound mouth",
+   "width": 512,
+   "b64_file": "boss-mute.webp.b64",
+   "b64_bytes": 166052
+  },
+  {
+   "bytes": 105768,
+   "eyes": {
+    "left": {
+     "x": 45.7,
+     "y": 33.6
+    },
+    "right": {
+     "x": 55.7,
+     "y": 33.6
+    }
+   },
+   "eyes_note": "hollow eye holes of the horned mask — CORRECTED 3 Dec (was 41/57,38; verified against plate)",
+   "file": "boss-thief.webp",
+   "height": 640,
+   "lore_en": "A horned mask that erases names from the memory of whole towns. It steals your letters the way it steals people's names.",
+   "name_en": "The Name-Eater",
+   "role": "boss",
+   "roster": "22 Pemakan Nama",
+   "symbol": "horned mask",
+   "width": 512,
+   "b64_file": "boss-thief.webp.b64",
+   "b64_bytes": 141024
+  },
+  {
+   "bytes": 94852,
+   "eyes": {
+    "left": {
+     "x": 44,
+     "y": 26
+    },
+    "right": {
+     "x": 54,
+     "y": 26
+    }
+   },
+   "eyes_note": "CORRECTED 3 Dec via visual grounding (43.8,25.8)/(54.0,25.6); was (41,26)/(56,26)",
+   "file": "boss-repeater.webp",
+   "height": 640,
+   "lore_en": "He keeps a bird that mimics the voices of the dead, and the bird repeats everything it hears. Words spoken twice belong to the cage.",
+   "name_en": "The Cage Keeper",
+   "role": "boss",
+   "roster": "23 Penjaga Sangkar",
+   "symbol": "open birdcage",
+   "width": 512,
+   "b64_file": "boss-repeater.webp.b64",
+   "b64_bytes": 126472
+  },
+  {
+   "bytes": 118606,
+   "eyes": {
+    "left": {
+     "x": 43,
+     "y": 25
+    },
+    "right": {
+     "x": 57,
+     "y": 25
+    }
+   },
+   "eyes_estimated": true,
+   "eyes_note": "no visible eyes in the plate — face is covered in script; coordinates are where eyes would sit; overlay eyes should be subtle",
+   "file": "boss-editor.webp",
+   "height": 640,
+   "lore_en": "A body covered in living writing that rewrites itself every day. It edits your letters while you are still holding them.",
+   "name_en": "The Walking Book",
+   "role": "boss",
+   "roster": "27 Kitab Berjalan",
+   "symbol": "coverless book",
+   "width": 512,
+   "b64_file": "boss-editor.webp.b64",
+   "b64_bytes": 158144
+  },
+  {
+   "bytes": 105074,
+   "eyes": null,
+   "eyes_note": "NO EYE SOCKETS BY DESIGN — flat empty mirror face; engine must NOT draw eyes here",
+   "file": "boss-forgotten.webp",
+   "height": 640,
+   "lore_en": "A hooded woman with a flat, empty mirror for a face, searching for her husband's true name. Her mirror stays empty — nothing is ever reflected in it.",
+   "name_en": "The Faceless Widow",
+   "role": "boss",
+   "roster": "02 Nyonya Tanpa Wajah",
+   "symbol": "empty mirror",
+   "width": 512,
+   "b64_file": "boss-forgotten.webp.b64",
+   "b64_bytes": 140100
+  },
+  {
+   "bytes": 185064,
+   "eyes": null,
+   "eyes_note": "no figure; merchant portrait is composited in the empty centre",
+   "file": "shop-backdrop.webp",
+   "height": 1024,
+   "lore_en": "Shelves of bottled shadows, hanging herbs and candles. The middle of the room is kept empty for whoever is minding the shop tonight.",
+   "name_en": "The Occult Shop",
+   "role": "shop backdrop",
+   "symbol": "red pentagram circle on the wall",
+   "width": 768,
+   "b64_file": "shop-backdrop.webp.b64",
+   "b64_bytes": 246752
+  },
+  {
+   "bytes": 22716,
+   "eyes": {
+    "left": {
+     "x": 55,
+     "y": 20
+    },
+    "right": null
+   },
+   "eyes_note": "CORRECTED 3 Dec — three-quarter profile, face in hat shadow; single visible eye at ~(55,20) verified against plate (was 48,21)",
+   "file": "merchant-shadow-peddler.webp",
+   "height": 320,
+   "lore_en": "He sells human shadows in black bottles; every buyer walks away a little lighter. Your shadow is worth more than you think.",
+   "name_en": "The Shadow Peddler",
+   "role": "merchant",
+   "roster": "08 Pedagang Bayangan",
+   "symbol": "black bottle",
+   "width": 256,
+   "b64_file": "merchant-shadow-peddler.webp.b64",
+   "b64_bytes": 30288
+  },
+  {
+   "bytes": 20260,
+   "eyes": {
+    "left": {
+     "x": 38,
+     "y": 24
+    },
+    "right": {
+     "x": 56,
+     "y": 24
+    }
+   },
+   "file": "merchant-bone-oracle.webp",
+   "height": 320,
+   "lore_en": "She reads fortunes from bones that change shape as she holds them. The bones never lie — they only change their minds.",
+   "name_en": "The Bone Oracle",
+   "role": "merchant",
+   "roster": "09 Peramal Tulang",
+   "symbol": "branching bone",
+   "width": 256,
+   "b64_file": "merchant-bone-oracle.webp.b64",
+   "b64_bytes": 27016,
+   "eyes_note": "CORRECTED 3 Dec — verified against plate (was 38/56,26)"
+  },
+  {
+   "bytes": 29882,
+   "eyes": {
+    "left": {
+     "x": 40,
+     "y": 22
+    },
+    "right": {
+     "x": 54,
+     "y": 22
+    }
+   },
+   "eyes_note": "CORRECTED 3 Dec — verified against plate (was 39/52,24); doll's button eyes at (37,53)/(47,53) are a separate prop, do not track",
+   "file": "merchant-doll-seller.webp",
+   "height": 320,
+   "lore_en": "Every doll she sells is named after someone still living, and none of them has a mouth. She never says what happens when a doll is bought.",
+   "name_en": "The Doll Seller",
+   "role": "merchant",
+   "roster": "10 Penjual Boneka",
+   "symbol": "mouthless doll",
+   "width": 256,
+   "b64_file": "merchant-doll-seller.webp.b64",
+   "b64_bytes": 39844
+  },
+  {
+   "bytes": 26178,
+   "eyes": {
+    "left": {
+     "x": 55,
+     "y": 30
+    },
+    "right": {
+     "x": 72,
+     "y": 30
+    }
+   },
+   "eyes_note": "CORRECTED 3 Dec — plague-mask goggle lenses verified against plate (was 48,32/66,34)",
+   "file": "merchant-bird-apothecary.webp",
+   "height": 320,
+   "lore_en": "He brews medicines from things no book records as plants. The beak is not a mask.",
+   "name_en": "The Bird Apothecary",
+   "role": "merchant",
+   "roster": "11 Apoteker Burung",
+   "symbol": "bird beak",
+   "width": 256,
+   "b64_file": "merchant-bird-apothecary.webp.b64",
+   "b64_bytes": 34904
+  },
+  {
+   "bytes": 22576,
+   "eyes": {
+    "left": {
+     "x": 41,
+     "y": 27
+    },
+    "right": {
+     "x": 59,
+     "y": 27
+    }
+   },
+   "file": "merchant-photo-collector.webp",
+   "height": 320,
+   "lore_en": "He buys family photographs; one face vanishes from them every night. He pays well, and never explains why.",
+   "name_en": "The Photo Collector",
+   "role": "merchant",
+   "roster": "12 Pengumpul Foto",
+   "symbol": "burning photo",
+   "width": 256,
+   "b64_file": "merchant-photo-collector.webp.b64",
+   "b64_bytes": 30104,
+   "eyes_note": "CORRECTED 3 Dec — verified against plate (was 40/55,29)"
+  },
+  {
+   "bytes": 28760,
+   "eyes": {
+    "left": {
+     "x": 39,
+     "y": 32
+    },
+    "right": {
+     "x": 52,
+     "y": 32
+    }
+   },
+   "file": "merchant-lord-of-teeth.webp",
+   "height": 320,
+   "lore_en": "He sells human teeth that grant wishes, and his own smile is pure gold. Every wish costs exactly one tooth.",
+   "name_en": "The Lord of Teeth",
+   "role": "merchant",
+   "roster": "13 Tuan Gigi",
+   "symbol": "gold tooth",
+   "width": 256,
+   "b64_file": "merchant-lord-of-teeth.webp.b64",
+   "b64_bytes": 38348,
+   "eyes_note": "face eyes — CORRECTED 3 Dec (was 39/52,42; verified against plate)"
+  },
+  {
+   "bytes": 22458,
+   "eyes": {
+    "left": {
+     "x": 37,
+     "y": 27
+    },
+    "right": {
+     "x": 52,
+     "y": 27
+    }
+   },
+   "eyes_note": "face eyes — CORRECTED 3 Dec (was 37/52,44; verified against plate). The candle-flame eye is a separate prop, do not track.",
+   "file": "merchant-candle-seller.webp",
+   "height": 320,
+   "lore_en": "Her candles burn only when someone is lying. The flame has an eye, and it is always watching.",
+   "name_en": "The Candle Seller",
+   "role": "merchant",
+   "roster": "14 Penjual Lilin",
+   "symbol": "eyed candle",
+   "width": 256,
+   "b64_file": "merchant-candle-seller.webp.b64",
+   "b64_bytes": 29944
+  },
+  {
+   "bytes": 26366,
+   "eyes": null,
+   "eyes_note": "seamless dark halftone/grain paper tile for UI backgrounds",
+   "file": "texture-grain.webp",
+   "height": 512,
+   "lore_en": null,
+   "name_en": "Halftone Grain Paper",
+   "role": "ui texture tile",
+   "symbol": null,
+   "width": 512,
+   "b64_file": "texture-grain.webp.b64",
+   "b64_bytes": 35156
+  },
+  {
+   "file": "title-hero.webp",
+   "b64_file": "title-hero.webp.b64",
+   "b64_bytes": 288696,
+   "bytes": 216520,
+   "width": 768,
+   "height": 1369,
+   "role": "title",
+   "roster": "The Keeper + pentagram (approved concept image)",
+   "name_en": "The Keeper at the Last Dictionary",
+   "lore_en": "The Keeper tends the last dictionary as its words rot away. His hood is woven from dictionary pages; his face hides behind a floating open book.",
+   "symbol": "glowing red pentagram circle",
+   "eyes": null,
+   "eyes_note": "Keeper's face is hidden behind the open dictionary; the watching eye is the procedural pentagram eye drawn by the engine over the title art."
+  },
+  {
+   "role": "hanged-man",
+   "name_en": "The Hanged Man",
+   "roster": "Tarot XII",
+   "symbol": "inverted figure",
+   "lore_en": "He hangs upside down from a wooden beam and presides over every boss round. He has seen the end of every word, and he is still swinging.",
+   "eyes": null,
+   "eyes_note": "eyes CLOSED in the plate (serene face, bottom centre); do NOT paste overlay eyes on his face — gaze is carried by the margin eyes and the pendulum sway around the beam anchor at top centre",
+   "sway_anchor": {
+    "x": 50,
+    "y": 3
+   },
+   "file": "hanged-man.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 144382,
+   "b64_file": "hanged-man.webp.b64",
+   "b64_bytes": 192512
+  },
+  {
+   "role": "keeper",
+   "name_en": "The Keeper",
+   "roster": "The Keeper",
+   "symbol": "open dictionary",
+   "lore_en": "Tends the last dictionary as its words rot away. His hood is woven from dictionary pages; his face hides behind a floating open book.",
+   "eyes": null,
+   "eyes_note": "face hidden behind the floating open dictionary — no visible eyes; gaze is carried by the margin eyes",
+   "file": "keeper.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 133514,
+   "b64_file": "keeper.webp.b64",
+   "b64_bytes": 178020
+  },
+  {
+   "role": "encounter",
+   "name_en": "The One Behind the Curtain",
+   "roster": "49 Yang Berada di Balik Tirai",
+   "symbol": "watching eyes",
+   "lore_en": "It does not speak. It watches. The curtain never moves — but the eyes behind it follow you everywhere.",
+   "eyes": {
+    "left": {
+     "x": 45,
+     "y": 41
+    },
+    "right": null
+   },
+   "eyes_note": "single eye visible through the curtain gap (verified against plate)",
+   "file": "curtain.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 140392,
+   "b64_file": "curtain.webp.b64",
+   "b64_bytes": 187192
+  },
+  {
+   "role": "encounter",
+   "name_en": "The Forgotten King",
+   "roster": "48 Raja yang Dilupakan",
+   "symbol": "cracked crown",
+   "lore_en": "A king sits on a throne of broken words. His kingdom cracked with his crown, and only a Keeper can mend either.",
+   "eyes": {
+    "left": {
+     "x": 46,
+     "y": 22
+    },
+    "right": {
+     "x": 52,
+     "y": 22
+    }
+   },
+   "eyes_note": "downcast, half-lidded eyes (verified against plate)",
+   "file": "forgotten-king.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 175630,
+   "b64_file": "forgotten-king.webp.b64",
+   "b64_bytes": 234176
+  },
+  {
+   "role": "encounter",
+   "name_en": "The Uninvited Guest",
+   "roster": "43 Tamu yang Tidak Diundang",
+   "symbol": "doorless doorway",
+   "lore_en": "She has lived in your house for years. You simply never noticed. The doorway she uses has no door.",
+   "eyes": {
+    "left": {
+     "x": 66,
+     "y": 30
+    },
+    "right": null
+   },
+   "eyes_note": "face fully veiled — no face eyes; the single large eye in the door gap is a watcher eye (verified against plate)",
+   "file": "uninvited-guest.webp",
+   "width": 512,
+   "height": 768,
+   "bytes": 106576,
+   "b64_file": "uninvited-guest.webp.b64",
+   "b64_bytes": 142104
+  },
+  {
+   "file": "encounter-eye-tailor.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 135350,
+   "b64_file": "encounter-eye-tailor.webp.b64",
+   "b64_bytes": 180468,
+   "role": "encounter",
+   "name_en": "The Eye Tailor",
+   "roster": "01 Si Penjahit Mata",
+   "symbol": "needle and eye",
+   "lore_en": "He sews eyes into coats, and coats into people. A word for an eye is a fair trade.",
+   "eyes": {
+    "left": {
+     "x": 47,
+     "y": 18.5
+    },
+    "right": {
+     "x": 54.5,
+     "y": 18.4
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-second-counter.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 111908,
+   "b64_file": "encounter-second-counter.webp.b64",
+   "b64_bytes": 149212,
+   "role": "encounter",
+   "name_en": "The Second Counter",
+   "roster": "03 Penghitung Detik",
+   "symbol": "backwards watch",
+   "lore_en": "He counts the seconds until everyone dies, and he is never wrong. He only tells you once.",
+   "eyes": {
+    "left": {
+     "x": 43.8,
+     "y": 20.8
+    },
+    "right": {
+     "x": 49,
+     "y": 20.3
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-mother-keys.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 115800,
+   "b64_file": "encounter-mother-keys.webp.b64",
+   "b64_bytes": 154400,
+   "role": "encounter",
+   "name_en": "Mother of Keys",
+   "roster": "04 Ibu Kunci",
+   "symbol": "ring of keys",
+   "lore_en": "She keeps the keys to doors that were never built. One of them opens a room you have not lived in yet.",
+   "eyes": {
+    "left": {
+     "x": 46.3,
+     "y": 28.8
+    },
+    "right": {
+     "x": 53.5,
+     "y": 28.7
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-rain-child.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 104192,
+   "b64_file": "encounter-rain-child.webp.b64",
+   "b64_bytes": 138924,
+   "role": "encounter",
+   "name_en": "The Rain Child",
+   "roster": "05 Anak Pemegang Hujan",
+   "symbol": "small cloud",
+   "lore_en": "It only rains over her. She carries an umbrella too big for her body and a cloud too small for the sky.",
+   "eyes": {
+    "left": {
+     "x": 45.2,
+     "y": 40.3
+    },
+    "right": {
+     "x": 51.9,
+     "y": 40.3
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-empty-cradle.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 105982,
+   "b64_file": "encounter-empty-cradle.webp.b64",
+   "b64_bytes": 141312,
+   "role": "encounter",
+   "name_en": "The Empty Cradle",
+   "roster": "07 Penggendong Kosong",
+   "symbol": "rocking cradle",
+   "lore_en": "The cradle rocks itself in a room with no wind. It weeps ink when it is rocked, and it remembers every child it never held.",
+   "eyes": null,
+   "eyes_note": "NO FIGURE BY DESIGN — the plate is the cradle alone in an empty room; engine must NOT draw eyes here"
+  },
+  {
+   "file": "encounter-long-neck.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 111014,
+   "b64_file": "encounter-long-neck.webp.b64",
+   "b64_bytes": 148020,
+   "role": "encounter",
+   "name_en": "The Long Neck",
+   "roster": "17 Si Leher Panjang",
+   "symbol": "unfolding neck",
+   "lore_en": "His neck unfolds, joint by joint, toward whatever he has lost. He fetched your hat from a place hats do not go.",
+   "eyes": {
+    "left": {
+     "x": 48.2,
+     "y": 54.3
+    },
+    "right": {
+     "x": 51.3,
+     "y": 54.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); head sits low, neck stretches up to the hat"
+  },
+  {
+   "file": "encounter-porcelain-man.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 108020,
+   "b64_file": "encounter-porcelain-man.webp.b64",
+   "b64_bytes": 144028,
+   "role": "encounter",
+   "name_en": "The Porcelain Man",
+   "roster": "20 Manusia Porselen",
+   "symbol": "cracked cheek",
+   "lore_en": "He dropped a piece of himself. It is small and white, and it is still looking for him.",
+   "eyes": {
+    "left": {
+     "x": 45.3,
+     "y": 19.2
+    },
+    "right": {
+     "x": 55.2,
+     "y": 19.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-two-shadows.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 140820,
+   "b64_file": "encounter-two-shadows.webp.b64",
+   "b64_bytes": 187760,
+   "role": "encounter",
+   "name_en": "The Woman of Two Shadows",
+   "roster": "21 Perempuan Dua Bayangan",
+   "symbol": "second shadow",
+   "lore_en": "One shadow is hers. The other is negotiating. Both of them follow her home.",
+   "eyes": {
+    "left": {
+     "x": 48.4,
+     "y": 26.2
+    },
+    "right": {
+     "x": 53.5,
+     "y": 26.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-wick-child.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 123668,
+   "b64_file": "encounter-wick-child.webp.b64",
+   "b64_bytes": 164892,
+   "role": "encounter",
+   "name_en": "The Wick Child",
+   "roster": "28 Anak Sumbu",
+   "symbol": "candle flame",
+   "lore_en": "A candle burns where his head should be. The flame leans toward whoever is warmest.",
+   "eyes": null,
+   "eyes_note": "NO FACE EYES BY DESIGN — head is covered in candle wax; the flame at (50,14) is the gaze point, engine may track it"
+  },
+  {
+   "file": "encounter-blind-librarian.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 107404,
+   "b64_file": "encounter-blind-librarian.webp.b64",
+   "b64_bytes": 143208,
+   "role": "encounter",
+   "name_en": "The Blind Librarian",
+   "roster": "33 Pustakawan Buta",
+   "symbol": "blank page",
+   "lore_en": "He reads with his fingers. The books read him back. He knows every page of the dictionary by touch.",
+   "eyes": {
+    "left": {
+     "x": 47,
+     "y": 35.5
+    },
+    "right": {
+     "x": 54.5,
+     "y": 35.5
+    }
+   },
+   "eyes_note": "eyes CLOSED in the plate; overlay eyes sit on the closed lids — verified vs plate"
+  },
+  {
+   "file": "encounter-well-fisher.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 125810,
+   "b64_file": "encounter-well-fisher.webp.b64",
+   "b64_bytes": 167748,
+   "role": "encounter",
+   "name_en": "The Well Fisher",
+   "roster": "35 Nelayan Sumur",
+   "symbol": "fishing line",
+   "lore_en": "He fishes from a well that is deeper than the ground. The well gives back what it takes. Eventually.",
+   "eyes": {
+    "left": {
+     "x": 56.8,
+     "y": 28.1
+    },
+    "right": {
+     "x": 61.7,
+     "y": 27.7
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); face turned to the right"
+  },
+  {
+   "file": "encounter-ninth-hand.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 141092,
+   "b64_file": "encounter-ninth-hand.webp.b64",
+   "b64_bytes": 188124,
+   "role": "encounter",
+   "name_en": "The Ninth Hand",
+   "roster": "36 Tangan Kesembilan",
+   "symbol": "nine hands",
+   "lore_en": "Nine hands wave from one sleeve, out of turn. Count them correctly and he pays. Count wrong and he keeps the difference.",
+   "eyes": null,
+   "eyes_note": "NO VISIBLE EYES — hooded, face lost in shadow; visual grounding found no eyes; engine must NOT draw eyes here"
+  },
+  {
+   "file": "encounter-telephone-child.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 138388,
+   "b64_file": "encounter-telephone-child.webp.b64",
+   "b64_bytes": 184520,
+   "role": "encounter",
+   "name_en": "The Telephone Child",
+   "roster": "45 Anak Telepon",
+   "symbol": "dead phone",
+   "lore_en": "He answers a phone that has been dead for years. It is always your own voice on the line.",
+   "eyes": {
+    "left": {
+     "x": 53.5,
+     "y": 35.2
+    },
+    "right": {
+     "x": 58.2,
+     "y": 35.0
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)"
+  },
+  {
+   "file": "encounter-buried-wing.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 73580,
+   "b64_file": "encounter-buried-wing.webp.b64",
+   "b64_bytes": 98108,
+   "role": "encounter",
+   "name_en": "The Buried Wing",
+   "roster": "46 Sayap yang Terkubur",
+   "symbol": "feathered shadow",
+   "lore_en": "Beneath the floorboards, something feathered is trying to get out. The flapping grows louder when you dig.",
+   "eyes": {
+    "left": {
+     "x": 47.4,
+     "y": 26.2
+    },
+    "right": {
+     "x": 53.1,
+     "y": 26.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); body still, SHADOW wings move"
+  },
+  {
+   "file": "encounter-painter-emptiness.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 119982,
+   "b64_file": "encounter-painter-emptiness.webp.b64",
+   "b64_bytes": 159976,
+   "role": "encounter",
+   "name_en": "The Painter of Emptiness",
+   "roster": "47 Pelukis Kehampaan",
+   "symbol": "empty frame",
+   "lore_en": "His frame is empty. His brush moves anyway. Sit for him, and the portrait appears later — when you are not looking.",
+   "eyes": {
+    "left": {
+     "x": 48.5,
+     "y": 12.6
+    },
+    "right": {
+     "x": 54.4,
+     "y": 12.6
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); head near the top, long white hair below"
+  },
+  {
+   "file": "encounter-bearer.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 132502,
+   "b64_file": "encounter-bearer.webp.b64",
+   "b64_bytes": 176672,
+   "role": "encounter",
+   "name_en": "The Bearer of a Thousand Names",
+   "roster": "44 Pembawa Seribu Nama",
+   "symbol": "changing mask",
+   "lore_en": "He wears a thousand masks and answers to a thousand names. He buys nothing, and pays for everything.",
+   "eyes": {
+    "left": {
+     "x": 47.2,
+     "y": 18.3
+    },
+    "right": {
+     "x": 54,
+     "y": 18.1
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); eyes are the top mask's"
+  },
+  {
+   "file": "boss-mute-action.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 105754,
+   "b64_file": "boss-mute-action.webp.b64",
+   "b64_bytes": 141008,
+   "role": "boss-action",
+   "name_en": "The Silenced One",
+   "roster": "06 Sang Pembisu",
+   "symbol": "bound mouth",
+   "lore_en": "Action pose: hands raised, the cloth over his mouth straining — shown while vowels are suppressed.",
+   "eyes": {
+    "left": {
+     "x": 43.2,
+     "y": 27.2
+    },
+    "right": {
+     "x": 57,
+     "y": 27.2
+    }
+   },
+   "eyes_note": "eyes CLOSED; verified vs plate (visual grounding + contact sheet)",
+   "pose": "action"
+  },
+  {
+   "file": "boss-thief-action.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 92958,
+   "b64_file": "boss-thief-action.webp.b64",
+   "b64_bytes": 123944,
+   "role": "boss-action",
+   "name_en": "The Name-Eater",
+   "roster": "22 Pemakan Nama",
+   "symbol": "horned mask",
+   "lore_en": "Action pose: hand reaching forward, fingers closing on a letter — shown at the moment a letter is stolen.",
+   "eyes": {
+    "left": {
+     "x": 47.4,
+     "y": 32.2
+    },
+    "right": {
+     "x": 59,
+     "y": 32.2
+    }
+   },
+   "eyes_note": "hollow eye holes of the horned mask — verified vs plate",
+   "pose": "action"
+  },
+  {
+   "file": "boss-repeater-action.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 74204,
+   "b64_file": "boss-repeater-action.webp.b64",
+   "b64_bytes": 98940,
+   "role": "boss-action",
+   "name_en": "The Cage Keeper",
+   "roster": "23 Penjaga Sangkar",
+   "symbol": "open birdcage",
+   "lore_en": "Action pose: cage door swinging open, bird bursting out — shown when a repeated word is rejected.",
+   "eyes": {
+    "left": {
+     "x": 44.7,
+     "y": 23.7
+    },
+    "right": {
+     "x": 52.6,
+     "y": 23.6
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)",
+   "pose": "action"
+  },
+  {
+   "file": "boss-editor-action.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 109092,
+   "b64_file": "boss-editor-action.webp.b64",
+   "b64_bytes": 145456,
+   "role": "boss-action",
+   "name_en": "The Walking Book",
+   "roster": "27 Kitab Berjalan",
+   "symbol": "coverless book",
+   "lore_en": "Action pose: hand writing across its own chest page — shown when it rewrites a letter.",
+   "eyes": {
+    "left": {
+     "x": 43,
+     "y": 25
+    },
+    "right": {
+     "x": 57,
+     "y": 25
+    }
+   },
+   "eyes_note": "no visible eyes — face covered in script; coordinates are where eyes would sit (idle-plate estimate, visual grounding found none); overlay eyes should be subtle",
+   "pose": "action"
+  },
+  {
+   "file": "boss-forgotten-action.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 85876,
+   "b64_file": "boss-forgotten-action.webp.b64",
+   "b64_bytes": 114504,
+   "role": "boss-action",
+   "name_en": "The Faceless Widow",
+   "roster": "02 Nyonya Tanpa Wajah",
+   "symbol": "empty mirror",
+   "lore_en": "Action pose: turning toward a small empty hand mirror — shown while common words score nothing.",
+   "eyes": null,
+   "eyes_note": "NO EYE SOCKETS BY DESIGN — flat empty mirror face; engine must NOT draw eyes here",
+   "pose": "action"
+  },
+  {
+   "file": "merchant-shadow-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 71826,
+   "b64_file": "merchant-shadow-serving.webp.b64",
+   "b64_bytes": 95768,
+   "role": "merchant-serving",
+   "name_en": "The Shadow Peddler",
+   "roster": "08 Pedagang Bayangan",
+   "symbol": "black bottle",
+   "lore_en": "Serving pose: handing a black bottle of shadow toward the viewer — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 59.5,
+     "y": 30.3
+    },
+    "right": null
+   },
+   "eyes_note": "three-quarter profile; only one eye visible — verified vs plate",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-bone-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 103612,
+   "b64_file": "merchant-bone-serving.webp.b64",
+   "b64_bytes": 138152,
+   "role": "merchant-serving",
+   "name_en": "The Bone Oracle",
+   "roster": "09 Peramal Tulang",
+   "symbol": "branching bone",
+   "lore_en": "Serving pose: offering a branching bone in her open palm — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 43.1,
+     "y": 30.5
+    },
+    "right": {
+     "x": 57.2,
+     "y": 30.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-doll-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 94254,
+   "b64_file": "merchant-doll-serving.webp.b64",
+   "b64_bytes": 125672,
+   "role": "merchant-serving",
+   "name_en": "The Doll Seller",
+   "roster": "10 Penjual Boneka",
+   "symbol": "mouthless doll",
+   "lore_en": "Serving pose: holding out a mouthless doll with both hands — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 39,
+     "y": 23
+    },
+    "right": {
+     "x": 50.5,
+     "y": 22.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-bird-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 94510,
+   "b64_file": "merchant-bird-serving.webp.b64",
+   "b64_bytes": 126016,
+   "role": "merchant-serving",
+   "name_en": "The Bird Apothecary",
+   "roster": "11 Apoteker Burung",
+   "symbol": "bird beak",
+   "lore_en": "Serving pose: holding out a vial of dark tonic — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 55.1,
+     "y": 23.3
+    },
+    "right": {
+     "x": 71.2,
+     "y": 23.1
+    }
+   },
+   "eyes_note": "plague-mask goggle lenses — verified vs plate",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-photo-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 99020,
+   "b64_file": "merchant-photo-serving.webp.b64",
+   "b64_bytes": 132028,
+   "role": "merchant-serving",
+   "name_en": "The Photo Collector",
+   "roster": "12 Pengumpul Foto",
+   "symbol": "burning photo",
+   "lore_en": "Serving pose: holding out a burning family photograph — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 47.5,
+     "y": 27.4
+    },
+    "right": {
+     "x": 59.8,
+     "y": 27.5
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-teeth-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 100374,
+   "b64_file": "merchant-teeth-serving.webp.b64",
+   "b64_bytes": 133832,
+   "role": "merchant-serving",
+   "name_en": "The Lord of Teeth",
+   "roster": "13 Tuan Gigi",
+   "symbol": "gold tooth",
+   "lore_en": "Serving pose: offering a single gold tooth in his open palm — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 48.1,
+     "y": 32.4
+    },
+    "right": {
+     "x": 60.8,
+     "y": 32.4
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet)",
+   "pose": "serving"
+  },
+  {
+   "file": "merchant-candle-serving.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 85598,
+   "b64_file": "merchant-candle-serving.webp.b64",
+   "b64_bytes": 114132,
+   "role": "merchant-serving",
+   "name_en": "The Candle Seller",
+   "roster": "14 Penjual Lilin",
+   "symbol": "eyed candle",
+   "lore_en": "Serving pose: holding out a lit candle with an eye in its flame — shown when an item is selected or bought.",
+   "eyes": {
+    "left": {
+     "x": 46.6,
+     "y": 28.2
+    },
+    "right": {
+     "x": 58.2,
+     "y": 28.2
+    }
+   },
+   "eyes_note": "verified vs plate (visual grounding + contact sheet); the candle-flame eye is a separate prop, do not track",
+   "pose": "serving"
+  },
+  {
+   "file": "boss-mute-fig.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 39264,
+   "b64_file": "boss-mute-fig.webp.b64",
+   "b64_bytes": 52352,
+   "role": "layer",
+   "for": "boss-mute.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.729816691080729,
+   "name_en": "boss-mute (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-mute-pent.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 74658,
+   "b64_file": "boss-mute-pent.webp.b64",
+   "b64_bytes": 99544,
+   "role": "layer",
+   "for": "boss-mute.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.729816691080729,
+   "name_en": "boss-mute (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-mute-bg.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 75030,
+   "b64_file": "boss-mute-bg.webp.b64",
+   "b64_bytes": 100040,
+   "role": "layer",
+   "for": "boss-mute.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.729816691080729,
+   "name_en": "boss-mute (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-thief-fig.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 36270,
+   "b64_file": "boss-thief-fig.webp.b64",
+   "b64_bytes": 48360,
+   "role": "layer",
+   "for": "boss-thief.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.500823974609375,
+   "name_en": "boss-thief (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-thief-pent.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 14970,
+   "b64_file": "boss-thief-pent.webp.b64",
+   "b64_bytes": 19960,
+   "role": "layer",
+   "for": "boss-thief.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.500823974609375,
+   "name_en": "boss-thief (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-thief-bg.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 81398,
+   "b64_file": "boss-thief-bg.webp.b64",
+   "b64_bytes": 108532,
+   "role": "layer",
+   "for": "boss-thief.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.500823974609375,
+   "name_en": "boss-thief (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-repeater-fig.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 31540,
+   "b64_file": "boss-repeater-fig.webp.b64",
+   "b64_bytes": 42056,
+   "role": "layer",
+   "for": "boss-repeater.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.4685872395833333,
+   "name_en": "boss-repeater (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-repeater-pent.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 12236,
+   "b64_file": "boss-repeater-pent.webp.b64",
+   "b64_bytes": 16316,
+   "role": "layer",
+   "for": "boss-repeater.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.4685872395833333,
+   "name_en": "boss-repeater (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-repeater-bg.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 75622,
+   "b64_file": "boss-repeater-bg.webp.b64",
+   "b64_bytes": 100832,
+   "role": "layer",
+   "for": "boss-repeater.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.4685872395833333,
+   "name_en": "boss-repeater (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-repeater-eyes.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 4490,
+   "b64_file": "boss-repeater-eyes.webp.b64",
+   "b64_bytes": 5988,
+   "role": "layer",
+   "for": "boss-repeater.webp",
+   "layer": "eyes",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.4685872395833333,
+   "name_en": "boss-repeater (eyes layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-editor-fig.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 61240,
+   "b64_file": "boss-editor-fig.webp.b64",
+   "b64_bytes": 81656,
+   "role": "layer",
+   "for": "boss-editor.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.348005167643229,
+   "name_en": "boss-editor (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-editor-pent.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 29840,
+   "b64_file": "boss-editor-pent.webp.b64",
+   "b64_bytes": 39788,
+   "role": "layer",
+   "for": "boss-editor.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.348005167643229,
+   "name_en": "boss-editor (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-editor-bg.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 72836,
+   "b64_file": "boss-editor-bg.webp.b64",
+   "b64_bytes": 97116,
+   "role": "layer",
+   "for": "boss-editor.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 2.348005167643229,
+   "name_en": "boss-editor (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-forgotten-fig.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 27742,
+   "b64_file": "boss-forgotten-fig.webp.b64",
+   "b64_bytes": 36992,
+   "role": "layer",
+   "for": "boss-forgotten.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 1.1599527994791667,
+   "name_en": "boss-forgotten (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-forgotten-pent.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 38400,
+   "b64_file": "boss-forgotten-pent.webp.b64",
+   "b64_bytes": 51200,
+   "role": "layer",
+   "for": "boss-forgotten.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 1.1599527994791667,
+   "name_en": "boss-forgotten (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "boss-forgotten-bg.webp",
+   "width": 512,
+   "height": 640,
+   "bytes": 87380,
+   "b64_file": "boss-forgotten-bg.webp.b64",
+   "b64_bytes": 116508,
+   "role": "layer",
+   "for": "boss-forgotten.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 1.1599527994791667,
+   "name_en": "boss-forgotten (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "keeper-fig.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 50738,
+   "b64_file": "keeper-fig.webp.b64",
+   "b64_bytes": 67652,
+   "role": "layer",
+   "for": "keeper.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.43387730916341144,
+   "name_en": "keeper (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "keeper-pent.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 24894,
+   "b64_file": "keeper-pent.webp.b64",
+   "b64_bytes": 33192,
+   "role": "layer",
+   "for": "keeper.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.43387730916341144,
+   "name_en": "keeper (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "keeper-bg.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 102690,
+   "b64_file": "keeper-bg.webp.b64",
+   "b64_bytes": 136920,
+   "role": "layer",
+   "for": "keeper.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 94
+   },
+   "recomposite_diff": 0.43387730916341144,
+   "name_en": "keeper (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "hanged-man-fig.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 41774,
+   "b64_file": "hanged-man-fig.webp.b64",
+   "b64_bytes": 55700,
+   "role": "layer",
+   "for": "hanged-man.webp",
+   "layer": "figure",
+   "anchor": {
+    "x": 50,
+    "y": 3
+   },
+   "recomposite_diff": 0.8284835815429688,
+   "name_en": "hanged-man (figure layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "hanged-man-pent.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 32314,
+   "b64_file": "hanged-man-pent.webp.b64",
+   "b64_bytes": 43088,
+   "role": "layer",
+   "for": "hanged-man.webp",
+   "layer": "pentagram",
+   "anchor": {
+    "x": 50,
+    "y": 3
+   },
+   "recomposite_diff": 0.8284835815429688,
+   "name_en": "hanged-man (pentagram layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  },
+  {
+   "file": "hanged-man-bg.webp",
+   "width": 512,
+   "height": 1024,
+   "bytes": 126048,
+   "b64_file": "hanged-man-bg.webp.b64",
+   "b64_bytes": 168064,
+   "role": "layer",
+   "for": "hanged-man.webp",
+   "layer": "background",
+   "anchor": {
+    "x": 50,
+    "y": 3
+   },
+   "recomposite_diff": 0.8284835815429688,
+   "name_en": "hanged-man (background layer)",
+   "eyes": null,
+   "eyes_note": "layer file — no eyes"
+  }
+ ],
+ "game": "WORDROT: The Last Dictionary",
+ "missing": [
+  {
+   "fallback": "approved concept image ~/workspace/wordrot/concept-ss-title.webp (Keeper at desk under red pentagram)",
+   "file": "title-hero.webp",
+   "reason": "media tool safety check refused the generation (hanging figure prompt); not retried or reworded per tool policy"
+  }
+ ],
+ "notes": "LAYERING APPROACH (as actually used): generated raster plates have no alpha channel, so in-engine layering = raster plate + procedural animated overlays (canvas-drawn watching eyes placed at the eye-socket coordinates below, CSS/canvas sway, flicker and effect layers) composited at runtime. Full OpenCV cutout separation was NOT applied because segmenting these engraved collages would destroy detail. Eye coordinates are x/y percentages of each image, estimated by visually inspecting the final resized file. 'eyes: null' means the character has no eye sockets by design — the engine must NOT draw eyes there (The Faceless Widow's mirror face stays empty). 'eyes_estimated: true' means no visible eyes in the plate; coordinates mark where eyes would sit. title-hero.webp is MISSING: the media tool refused that generation (safety check on the hanging-figure prompt); it was not retried or reworded. The approved concept image concept-ss-title.webp in ~/workspace/wordrot/ can stand in as the title art, or the top-level agent may commission the title hero separately. Title hero: the media tool refused the hanging-figure generation on safety grounds, so the approved concept image concept-ss-title.webp (Keeper at desk under the red pentagram, generated for this game) is used as the title plate, recompressed to 768px WebP. The Hanged Man is drawn procedurally by the engine (canvas) so he can sway and track the player. All raster assets ship as base64 text (.webp.b64) because the GitHub push route available to this project is text-only; the engine decodes them at runtime.",
+ "style": "Vintage esoteric collage poster — deep black #0A0A0C, signal red #D92323, cobalt blue #2440C8, aged bone #E8E0CC, halftone/grain. Main symbol: glowing red pentagram circle. All characters original designs; style only taken from the reference poster."
+}
